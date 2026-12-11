@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Models\Employee;
+use App\Http\Controllers\EmployeeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -12,15 +12,14 @@ Route::view('/', 'landing.home')->name('home');
 Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
 
-Route::get('/crear-empleado', function () {
-    return Employee::firstOrCreate(
-        ['emp_id' => 999999],
-        [
-        'emp_firstname' => 'Antonio',
-        'emp_lastname' => 'Top',
-        'emp_birth_date' => '1980-05-10',
-        'emp_hire_date' => '2020-01-15',
-        'salary' => 2500
-        ]
-    );
-});
+Route::get('/employees/by-id', [EmployeeController::class, 'byId'])
+    ->name('employees.byId');
+
+Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName'])
+    ->name('employees.byLastName');
+
+Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith'])
+    ->name('employees.starts');
+
+Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])
+    ->name('employees.born');
