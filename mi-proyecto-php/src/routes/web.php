@@ -23,3 +23,20 @@ Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStar
 
 Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])
     ->name('employees.born');
+
+
+Route::get('/students/by-id',
+[StudentConrtroller::class, 'byId'])
+    ->name('students.by-id');
+    
+Route::get('/students/by-lastname',
+[StudentConrtroller::class, 'byLastName'])
+    ->name('students.by-lastname');
+
+    Route::get('/students/filter-letter',
+[StudentConrtroller::class, 'startsWith'])
+    ->name('students.filter-letter');
+
+    Route::get('/students/filter-lastnames ',
+[StudentConrtroller::class, 'inLastNames'])
+    ->name('students.filter-lastnames');
