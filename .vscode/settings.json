@@ -1,0 +1,11 @@
+{
+  "luau-lsp.studioPlugin.enabled": true,
+  "C_Cpp.errorSquiggles": "enabled",
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#253b50",
+    "titleBar.inactiveBackground": "#253b5099"
+  },
+  "peacock.color": "#25454A",
+  "peacock.remoteColor": "#253B50",
+  "php.validate.enable": false
+}
